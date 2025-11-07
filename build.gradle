@@ -1,0 +1,45 @@
+// -*- java -*-
+
+buildscript {
+    repositories {
+        mavenCentral()
+    }
+}    
+
+plugins {
+  id "java"
+    
+    // Checker Framework pluggable type-checking
+    id "org.checkerframework" version "0.6.61"
+
+    id "com.github.ben-manes.versions" version "0.51.0" // adds dependencyUpdates task
+}
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+}
+
+ext {
+    checker_framework_version = "3.52.0"
+}
+
+checkerFramework {
+  checkers = [
+    "org.checkerframework.checker.nullness.NullnessChecker"
+  ]
+    
+    extraJavacArgs = [
+        "-Astubs=$projectDir/stubs"
+        //,"-AstubDebug"
+    ]
+}
+
+dependencies {
+  implementation(group: "org.apache.commons", name: "commons-lang3", version: "3.12.0")
+  
+  implementation(group: "org.checkerframework", name: "checker-qual", version: project.checker_framework_version)
+  implementation(group: "org.checkerframework", name: "checker-util", version: project.checker_framework_version)
+  checkerFramework(group: "org.checkerframework", name: "checker", version: project.checker_framework_version)
+}
+

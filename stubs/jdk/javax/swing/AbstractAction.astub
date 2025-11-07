@@ -1,0 +1,14 @@
+package javax.swing;
+
+import org.checkerframework.checker.nullness.qual.Nullable;
+import org.checkerframework.checker.initialization.qual.UnknownInitialization;
+
+public abstract class AbstractAction implements Action, Cloneable, Serializable {
+
+  @UnknownInitialization(AbstractAction.class)
+  public void putValue(String key, @Nullable Object newValue);
+
+  @UnknownInitialization(AbstractAction.class)
+  public void setEnabled(boolean newValue);
+  
+}
